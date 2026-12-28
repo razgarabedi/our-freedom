@@ -1,0 +1,29 @@
+Network test
+Network: MCI
+Time:    Sun 12/27/2026 23:44:47.64
+
+Provider               arrived    of      seconds  verdict
+---------------------  ---------  ------  -------  -------
+Iran: aparat.com       257 KB     250     0.5      ok
+Cloudflare             20 KB      1000    13.0     STOPPED
+Fastly                 1000 KB    1000    1.1      ok
+Amazon CloudFront      1000 KB    1000    1.5      ok
+Gcore                  837 KB     800     1.8      ok
+CDN77                  141 KB     140     0.6      ok
+Google download        1000 KB    1000    1.5      ok
+Google Cloud           0 KB       1000    0.5      refused (error 403)
+Microsoft Azure        1000 KB    1000    2.8      ok
+Amazon Frankfurt       1000 KB    1000    2.2      ok
+Hetzner Germany        1000 KB    1000    2.1      ok
+Hetzner Finland        1000 KB    1000    1.3      ok
+OVH France             1000 KB    1000    3.1      ok
+Vultr Germany          1000 KB    1000    2.0      ok
+Vultr Sweden           1000 KB    1000    1.7      ok
+Leaseweb Germany       851 KB     1000    15.0     too slow
+Scaleway France        0 KB       1000    8.0      NO CONNECTION
+NetCologne Germany     1000 KB    1000    1.8      ok
+Alwyzon Austria        1000 KB    1000    1.5      ok
+Turkey (http)          1000 KB    1000    1.6      ok
+Armenia (http)         1000 KB    1000    1.4      ok
+ 
+Cloudflare, 6 connections at the same time: 304 KB of 6000 KB in up to 15 seconds

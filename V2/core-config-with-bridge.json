@@ -1,0 +1,85 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "tag": "VLESS_XHTTP_TLS",
+      "listen": "::",
+      "port": 443,
+      "protocol": "vless",
+      "settings": { "clients": [], "decryption": "none" },
+      "streamSettings": {
+        "network": "xhttp",
+        "xhttpSettings": { "path": "/xh-<RANDOM>", "mode": "auto" },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "<CDN_NAME>",
+          "minVersion": "1.2",
+          "alpn": ["h2", "http/1.1"],
+          "certificates": [
+            {
+              "certificateFile": "/var/lib/pasarguard/certs/xray/fullchain.pem",
+              "keyFile": "/var/lib/pasarguard/certs/xray/privkey.pem"
+            }
+          ]
+        }
+      },
+      "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"] }
+    },
+    {
+      "tag": "VLESS_WS_TLS",
+      "listen": "::",
+      "port": 2053,
+      "protocol": "vless",
+      "settings": { "clients": [], "decryption": "none" },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": { "path": "/ws-<RANDOM>", "host": "<CDN_NAME>" },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "<CDN_NAME>",
+          "minVersion": "1.2",
+          "alpn": ["http/1.1"],
+          "certificates": [
+            {
+              "certificateFile": "/var/lib/pasarguard/certs/xray/fullchain.pem",
+              "keyFile": "/var/lib/pasarguard/certs/xray/privkey.pem"
+            }
+          ]
+        }
+      },
+      "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"] }
+    },
+    {
+      "tag": "VLESS_REALITY_IR",
+      "listen": "::",
+      "port": 2087,
+      "protocol": "vless",
+      "settings": { "clients": [], "decryption": "none", "flow": "xtls-rprx-vision" },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "target": "www.aparat.com:443",
+          "serverNames": ["www.aparat.com"],
+          "privateKey": "<REALITY_PRIVATE_KEY>",
+          "shortIds": ["<SHORT_ID>"]
+        }
+      },
+      "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"] }
+    }
+  ],
+  "outbounds": [
+    { "tag": "DIRECT", "protocol": "freedom" },
+    { "tag": "BLOCK", "protocol": "blackhole" }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      { "type": "field", "ip": ["geoip:private"], "outboundTag": "BLOCK" },
+      { "type": "field", "protocol": ["bittorrent"], "outboundTag": "BLOCK" },
+      { "type": "field", "ip": ["geoip:ir"], "outboundTag": "BLOCK" },
+      { "type": "field", "domain": ["regexp:.*\\.ir$"], "outboundTag": "BLOCK" }
+    ]
+  }
+}
