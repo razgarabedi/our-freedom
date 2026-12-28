@@ -1,0 +1,138 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "VLESS_REALITY",
+      "listen": "::",
+      "port": 443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [],
+        "decryption": "none",
+        "flow": "xtls-rprx-vision"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "target": "www.microsoft.com:443",
+          "serverNames": ["www.microsoft.com"],
+          "privateKey": "4H_folWRSZ07odWuRzun10AS96mvKWWgMInzTsKvlUw",
+          "shortIds": ["6483accee056348c"]
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      }
+    },
+    {
+      "tag": "VLESS_REALITY_8443",
+      "listen": "::",
+      "port": 8443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [],
+        "decryption": "none",
+        "flow": "xtls-rprx-vision"
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "target": "www.apple.com:443",
+          "serverNames": ["www.apple.com"],
+          "privateKey": "4H_folWRSZ07odWuRzun10AS96mvKWWgMInzTsKvlUw",
+          "shortIds": ["6483accee056348c"]
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      }
+    },
+    {
+      "tag": "VLESS_WS_TLS",
+      "listen": "::",
+      "port": 2053,
+      "protocol": "vless",
+      "settings": {
+        "clients": [],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/ws-62ad2c3b71ec",
+          "host": "cdn.rexerium.com"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "cdn.rexerium.com",
+          "minVersion": "1.2",
+          "alpn": ["http/1.1"],
+          "certificates": [
+            {
+              "certificateFile": "/var/lib/pasarguard/certs/xray/fullchain.pem",
+              "keyFile": "/var/lib/pasarguard/certs/xray/privkey.pem"
+            }
+          ]
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      }
+    },
+    {
+      "tag": "VLESS_XHTTP_TLS",
+      "listen": "::",
+      "port": 2083,
+      "protocol": "vless",
+      "settings": {
+        "clients": [],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "xhttpSettings": {
+          "path": "/xh-9c41e7ab52d0",
+          "mode": "auto"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "cdn.rexerium.com",
+          "minVersion": "1.2",
+          "alpn": ["h2", "http/1.1"],
+          "certificates": [
+            {
+              "certificateFile": "/var/lib/pasarguard/certs/xray/fullchain.pem",
+              "keyFile": "/var/lib/pasarguard/certs/xray/privkey.pem"
+            }
+          ]
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      }
+    }
+  ],
+  "outbounds": [
+    { "tag": "DIRECT", "protocol": "freedom" },
+    { "tag": "BLOCK", "protocol": "blackhole" }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      { "type": "field", "ip": ["geoip:private"], "outboundTag": "BLOCK" },
+      { "type": "field", "protocol": ["bittorrent"], "outboundTag": "BLOCK" },
+      { "type": "field", "ip": ["geoip:ir"], "outboundTag": "BLOCK" },
+      { "type": "field", "domain": ["regexp:.*\\.ir$"], "outboundTag": "BLOCK" }
+    ]
+  }
+}
