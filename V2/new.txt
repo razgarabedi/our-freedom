@@ -1,1 +1,14 @@
 curl -so /dev/null -m 30 -r 0-9999999 -w '%{size_download} bytes, %{speed_download} bytes/s\n' https://fra-de-ping.vultr.com/vultr.com.100MB.bin
+
+
+
+for u in \
+  https://fra-de-ping.vultr.com/vultr.com.100MB.bin \
+  https://sto-se-ping.vultr.com/vultr.com.100MB.bin \
+  https://fsn1-speed.hetzner.com/100MB.bin \
+  https://hel1-speed.hetzner.com/100MB.bin \
+  https://deb.debian.org/debian/ls-lR.gz \
+  https://www.aparat.com/
+do
+  curl -so /dev/null -m 20 -r 0-9999999 -w "%{http_code}  %{size_download} bytes  %{speed_download} bytes/s  $u\n" "$u"
+done
