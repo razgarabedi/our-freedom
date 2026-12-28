@@ -1,0 +1,1 @@
+curl -so /dev/null -m 30 -r 0-9999999 -w '%{size_download} bytes, %{speed_download} bytes/s\n' https://fra-de-ping.vultr.com/vultr.com.100MB.bin
